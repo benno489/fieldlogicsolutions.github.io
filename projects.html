@@ -129,6 +129,9 @@
     .contact-actions { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; }
     .contact-actions .btn { width: 100%; }
 
+    .linkedin { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--amber); padding-bottom: 2px; }
+    .linkedin:hover { color: var(--amber-deep); }
+    footer .links { display: flex; gap: 20px; align-items: center; }
     footer { background: var(--navy-deep); color: #9FB0CC; padding: 28px 0; font-size: 0.9rem; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
     footer .brand { display: flex; align-items: center; gap: 10px; }
@@ -257,7 +260,10 @@
 </svg>
             <span>&copy; 2026 Field Logic Solutions | Gerringong, NSW</span>
         </div>
-        <span>ABN [YOUR ABN]</span>
+        <div class="links">
+            <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+            <span>ABN [YOUR ABN]</span>
+        </div>
     </div>
 </footer>
 
