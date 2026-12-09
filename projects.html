@@ -1,117 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-    <link rel="icon" href="Favicon.png" sizes="any">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Field Logic Solutions | Project Portfolio. Engineering case studies of ruggedised mechatronics and forensic systems diagnostics.">
-    <title>Engineering Projects | Field Logic Solutions</title>
+    <title>Projects | Field Logic Solutions</title>
+    <meta name="description" content="Field Logic Solutions project case studies: remote NT communication towers, ruggedised telemetry enclosures and intermittent hydraulic fault diagnosis.">
+        <meta name="theme-color" content="#13213A">
+
+    <meta property="og:title" content="Projects | Field Logic Solutions">
+    <meta property="og:url" content="https://fieldlogicsolutions.com.au/projects.html">
+
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="1024x1024">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
     :root {
-        --black: #000000;
-        --dark-grey: #121212; 
-        --accent-cyan: #0099cc;
-        --off-white: #eeeeee;
-        --pure-white: #ffffff;
+        --navy: #13213A;
+        --navy-2: #1B2D4D;
+        --navy-line: #2D4268;
+        --navy-deep: #0D172A;
+        --amber: #F2A33A;
+        --amber-deep: #9A5B08;
+        --ink: #16201B;
+        --muted: #4A564F;
+        --soft: #C9D3E4;
+        --paper: #F4F5F1;
+        --line: #E2E5DF;
+        --white: #FFFFFF;
+        --max: 1200px;
     }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--off-white); background: var(--black); margin: 0; }
-    
-    .sticky-nav { position: sticky; top: 0; background: var(--black); z-index: 1000; padding: 12px 0; border-bottom: 2px solid var(--accent-cyan); }
-    .nav-container { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
-    .nav-logo { color: var(--pure-white); font-weight: 800; letter-spacing: 2px; font-size: 1.1rem; text-decoration: none; }
-    .nav-links { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; }
-    .nav-links a { color: var(--pure-white); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; }
-    
-    .container { max-width: 1100px; margin: auto; padding: 4rem 2rem; }
-    .portfolio-header { text-align: center; margin-bottom: 4rem; }
-    .portfolio-header h1 { font-size: 2.4rem; text-transform: uppercase; font-weight: 800; margin-bottom: 10px; }
-    .portfolio-header p { color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1px; }
+    body { margin: 0; font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--ink); background: var(--paper); }
+    img { max-width: 100%; display: block; }
+    a { color: var(--amber-deep); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .eyebrow { margin: 0; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-deep); }
+    .on-dark .eyebrow { color: var(--amber); }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+    h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 700; }
+    h3 { font-size: 1.25rem; font-weight: 600; }
+    .dot { color: var(--amber); }
 
-    .case-study-row { display: flex; flex-direction: column; gap: 40px; background: var(--dark-grey); padding: 2.5rem; border-radius: 4px; margin-bottom: 4rem; border-left: 4px solid var(--accent-cyan); }
-    .project-media { flex: 1; }
-    .project-media img { width: 100%; height: 300px; object-fit: cover; border-radius: 4px; display: block; }
-    .placeholder-box { border: 2px dashed #333; background: #0a0a0a; height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 4px; }
-    
-    .project-details { flex: 1; }
-    .project-meta { font-size: 0.75rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 10px; display: block; }
-    .project-details h2 { color: var(--pure-white); font-size: 1.8rem; margin: 0 0 20px 0; }
-    .tech-subheading { color: var(--pure-white); font-size: 0.95rem; text-transform: uppercase; font-weight: 700; margin-top: 15px; }
-    
-    @media (min-width: 768px) { .case-study-row { flex-direction: row; align-items: center; } .case-study-row.reverse { flex-direction: row-reverse; } }
-    footer { text-align: center; padding: 3rem; color: #666; font-size: 0.8rem; }
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none; }
+    .btn-amber { background: var(--amber); color: var(--ink); }
+    .btn-amber:hover { background: #F5B55C; }
+    .btn-ghost { color: var(--white); border: 1px solid #4A5D82; }
+    .btn-ghost:hover { border-color: var(--soft); }
+    .btn-outline { color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+    /* Nav */
+    .sticky-nav { position: sticky; top: 0; z-index: 1000; background: var(--navy); border-bottom: 1px solid var(--navy-line); }
+    .nav-container { max-width: var(--max); margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .nav-logo { display: inline-flex; }
+    .logo-svg { height: 40px; width: auto; display: block; }
+    .nav-links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 0; padding: 0; }
+    .nav-links a { color: #DCE3EF; text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links .btn { color: var(--ink); min-height: 44px; padding: 10px 18px; }
+
+    /* Hero */
+    .hero { background: var(--navy); color: var(--white); padding: 72px 0 96px; }
+    .hero .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+    .hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+    .hero .lead { margin: 0; max-width: 600px; font-size: 1.2rem; color: var(--soft); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px; }
+    .hero-card { flex: 1 1 320px; min-width: 0; background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 14px; padding: 30px; }
+    .hero-card .label { margin: 0 0 18px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9FB0CC; }
+    .hero-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .hero-card li { display: flex; gap: 14px; align-items: baseline; font-size: 1.05rem; }
+    .hero-card li::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); transform: translateY(-2px); }
+    .hero-card .sub { color: #9FB0CC; }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin-bottom: 40px; }
+    .section-head p { margin: 0; font-size: 1.1rem; color: var(--muted); }
+
+    /* Intro */
+    .intro { background: var(--white); border-bottom: 1px solid var(--line); }
+    .intro .wrap { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+    .intro h2 { flex: 1 1 300px; }
+    .intro p { flex: 999 1 480px; margin: 0; font-size: 1.15rem; color: var(--muted); }
+
+    /* Service groups */
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .group { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .group .icon { width: 40px; height: 40px; }
+    .group p { margin: 0; color: var(--muted); }
+    .group ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .group li { margin: 4px 0; }
+    .group .btn { align-self: flex-start; margin-top: auto; }
+    .group .for { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+    .also { margin-top: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+    .also div { flex: 999 1 480px; display: flex; flex-direction: column; gap: 8px; }
+    .also p { margin: 0; color: var(--muted); }
+
+    /* Where */
+    .where { padding-top: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chips span { padding: 10px 16px; border-radius: 999px; background: #E7EAE3; font-weight: 500; }
+    .where .note { margin: 16px 0 0; color: var(--muted); }
+
+    /* About */
+    .about { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .about .wrap { display: flex; flex-wrap: wrap; gap: 48px; }
+    .about-side { flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; }
+    .photo { width: 100%; max-width: 320px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 12px; background: #E7EAE3; }
+    .about-main { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+    .about-main p { margin: 0; font-size: 1.08rem; }
+    .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 28px; margin-top: 8px; }
+    .creds span { border-top: 2px solid var(--amber); padding-top: 10px; color: var(--muted); }
+
+    /* Contact */
+    .contact { background: var(--navy); color: var(--white); }
+    .contact .wrap { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; justify-content: space-between; }
+    .contact-text { flex: 999 1 480px; display: flex; flex-direction: column; gap: 14px; }
+    .contact-text p { margin: 0; font-size: 1.1rem; color: var(--soft); }
+    .contact-actions { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; }
+    .contact-actions .btn { width: 100%; }
+
+    footer { background: var(--navy-deep); color: #9FB0CC; padding: 28px 0; font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+    footer .brand { display: flex; align-items: center; gap: 10px; }
+    footer .brand .mark-svg { width: 26px; height: 26px; display: block; }
+    footer a { color: #DCE3EF; }
+
+    /* Projects page */
+    .page-hero { background: var(--navy); color: var(--white); padding: 64px 0 72px; }
+    .page-hero .wrap { display: flex; flex-direction: column; gap: 18px; }
+    .page-hero h1 { font-size: clamp(2.4rem, 5.4vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
+    .page-hero .lead { margin: 0; max-width: 640px; font-size: 1.15rem; color: var(--soft); }
+    .cases { display: flex; flex-direction: column; gap: 28px; }
+    .case { background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap; }
+    .case-media { flex: 1 1 380px; min-height: 280px; background: var(--navy-2); position: relative; }
+    .case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .case-media.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #9FB0CC; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .case-media.empty svg { width: 56px; height: 56px; }
+    .case-body { flex: 999 1 480px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 14px; }
+    .case.reverse .case-media { order: 2; }
+    .case-body h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); }
+    .case-steps { display: grid; gap: 18px; margin-top: 8px; }
+    .case-steps div { border-top: 2px solid var(--amber); padding-top: 12px; }
+    .case-steps h3 { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .case-steps p { margin: 0; }
+    @media (max-width: 820px) { .case.reverse .case-media { order: 0; } .case-body { padding: 28px 24px; } }
+
+    @media (max-width: 600px) {
+        section { padding: 64px 0; }
+        .hero { padding: 48px 0 64px; }
+        .logo-svg { height: 34px; }
+    }
     </style>
 </head>
 <body>
 
-<nav class="sticky-nav">
+<nav class="sticky-nav" aria-label="Main">
     <div class="nav-container">
-        <a href="index.html" class="nav-logo">FIELD LOGIC SOLUTIONS</a>
+        <a class="nav-logo" href="index.html" aria-label="Field Logic Solutions home">
+            <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Field Logic Solutions" viewBox="0 0 1240 240">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 15 217.5 L 15 50.035156 L 57.535156 7.5 L 157.5 7.5 L 157.5 37.5 L 69.964844 37.5 L 45 62.464844 L 45 93.75 L 120 93.75 L 120 123.75 L 45 123.75 L 45 217.5 Z M 15 217.5 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 225 97.5 L 225 232.5 L 127.5 232.5 L 127.5 202.5 L 195 202.5 L 195 97.5 Z M 225 97.5 "/>
+<path fill-rule="nonzero" fill="rgb(94.901961%, 63.921569%, 22.745098%)" fill-opacity="1" d="M 108.75 217.5 C 108.75 227.855469 100.355469 236.25 90 236.25 C 79.644531 236.25 71.25 227.855469 71.25 217.5 C 71.25 207.144531 79.644531 198.75 90 198.75 C 100.355469 198.75 108.75 207.144531 108.75 217.5 Z M 108.75 217.5 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 312.25 101.65625 L 298.8125 101.65625 L 298.8125 94.90625 C 298.8125 88.96875 301.875 85.65625 307.5 85.65625 C 309.8125 85.65625 311.3125 86.15625 312.375 86.46875 L 314.25 80.53125 C 312.9375 79.96875 310.4375 79.21875 306.8125 79.21875 C 298.9375 79.21875 292 84.28125 292 93.53125 L 292 101.65625 L 280.875 101.65625 L 280.875 107.59375 L 292 107.59375 L 292 158.40625 L 298.8125 158.40625 L 298.8125 107.59375 L 312.25 107.59375 Z M 323.5 158.40625 L 330.375 158.40625 L 330.375 101.65625 L 323.5 101.65625 Z M 326.9375 91.09375 C 329.75 91.09375 332 88.96875 332 86.28125 C 332 83.59375 329.75 81.46875 326.9375 81.46875 C 324.1875 81.46875 321.9375 83.59375 321.9375 86.28125 C 321.9375 88.96875 324.1875 91.09375 326.9375 91.09375 Z M 369.75 159.65625 C 381.1875 159.65625 388.875 153.40625 391.5 146.28125 L 384.9375 144.15625 C 382.875 149.15625 377.75 153.40625 369.8125 153.40625 C 358.3125 153.40625 351.0625 144.96875 350.75 132.09375 L 392.875 132.09375 L 392.875 129.09375 C 392.875 109.78125 381.125 100.84375 368.6875 100.84375 C 353.875 100.84375 343.8125 113.21875 343.8125 130.34375 C 343.8125 147.59375 353.875 159.65625 369.75 159.65625 Z M 350.75 126.15625 C 351.375 115.71875 358.4375 107.09375 368.6875 107.09375 C 378.8125 107.09375 385.1875 115.15625 385.875 126.15625 Z M 412.859375 82.71875 L 405.984375 82.71875 L 405.984375 158.40625 L 412.859375 158.40625 Z M 449.53125 159.65625 C 459.78125 159.65625 464.71875 153.09375 466.96875 147.78125 L 467.78125 147.78125 L 467.78125 158.40625 L 474.40625 158.40625 L 474.40625 82.71875 L 467.53125 82.71875 L 467.53125 112.53125 L 466.96875 112.53125 C 464.78125 107.34375 459.96875 100.84375 449.59375 100.84375 C 435.71875 100.84375 426.28125 112.65625 426.28125 130.15625 C 426.28125 147.84375 435.65625 159.65625 449.53125 159.65625 Z M 450.46875 153.40625 C 439.34375 153.40625 433.21875 143.15625 433.21875 130.09375 C 433.21875 117.09375 439.34375 107.09375 450.46875 107.09375 C 461.40625 107.09375 467.59375 116.59375 467.59375 130.09375 C 467.59375 143.65625 461.34375 153.40625 450.46875 153.40625 Z M 497.671875 82.71875 L 490.796875 82.71875 L 490.796875 158.40625 L 497.671875 158.40625 Z M 536.15625 159.65625 C 550.96875 159.65625 561.28125 147.59375 561.28125 130.34375 C 561.28125 112.90625 550.90625 100.84375 536.15625 100.84375 C 521.40625 100.84375 511.09375 112.90625 511.09375 130.34375 C 511.09375 147.59375 521.40625 159.65625 536.15625 159.65625 Z M 536.15625 153.40625 C 524.59375 153.40625 518.03125 142.90625 518.03125 130.34375 C 518.03125 117.65625 524.59375 107.09375 536.15625 107.09375 C 547.78125 107.09375 554.34375 117.65625 554.34375 130.34375 C 554.34375 142.90625 547.78125 153.40625 536.15625 153.40625 Z M 596.40625 180.84375 C 609.96875 180.84375 619.96875 174.28125 619.96875 159.78125 L 619.96875 101.65625 L 613.21875 101.65625 L 613.21875 112.53125 L 612.53125 112.53125 C 610.28125 107.34375 605.46875 100.84375 595.09375 100.84375 C 581.21875 100.84375 571.71875 112.59375 571.71875 129.90625 C 571.71875 147.34375 581.46875 157.78125 594.96875 157.78125 C 605.09375 157.78125 610.09375 152.03125 612.40625 146.71875 L 613.03125 146.71875 L 613.03125 159.46875 C 613.03125 169.90625 606.40625 174.78125 596.40625 174.78125 C 586.90625 174.78125 582.28125 170.28125 579.84375 165.84375 L 574.15625 169.34375 C 577.46875 176.03125 584.78125 180.84375 596.40625 180.84375 Z M 595.96875 151.59375 C 584.90625 151.59375 578.65625 142.65625 578.65625 129.78125 C 578.65625 117.09375 584.78125 107.09375 595.96875 107.09375 C 607.03125 107.09375 613.15625 116.59375 613.15625 129.78125 C 613.15625 143.34375 606.78125 151.59375 595.96875 151.59375 Z M 636.28125 158.40625 L 643.15625 158.40625 L 643.15625 101.65625 L 636.28125 101.65625 Z M 639.71875 91.09375 C 642.53125 91.09375 644.78125 88.96875 644.78125 86.28125 C 644.78125 83.59375 642.53125 81.46875 639.71875 81.46875 C 636.96875 81.46875 634.71875 83.59375 634.71875 86.28125 C 634.71875 88.96875 636.96875 91.09375 639.71875 91.09375 Z M 681.640625 159.46875 C 693.265625 159.46875 701.328125 151.78125 703.515625 144.71875 L 697.015625 142.71875 C 695.765625 147.09375 690.515625 153.28125 681.640625 153.28125 C 670.078125 153.28125 663.515625 142.90625 663.515625 130.28125 C 663.515625 117.53125 670.078125 107.09375 681.640625 107.09375 C 690.328125 107.09375 695.515625 113.15625 696.765625 117.34375 L 703.328125 115.34375 C 701.078125 108.40625 693.140625 100.84375 681.640625 100.84375 C 666.890625 100.84375 656.578125 112.84375 656.578125 130.28125 C 656.578125 147.53125 666.890625 159.46875 681.640625 159.46875 Z M 280 57.65625 "/>
+<path fill-rule="nonzero" fill="rgb(72.156863%, 76.470588%, 85.098039%)" fill-opacity="1" d="M 763.9375 159.65625 C 776.5 159.65625 785.1875 152.65625 785.1875 142.96875 C 785.1875 135.46875 780.4375 130.34375 770.8125 128.03125 L 762.125 125.96875 C 755.125 124.28125 751.9375 121.28125 751.9375 116.53125 C 751.9375 110.84375 757.375 106.84375 764.9375 106.84375 C 772.375 106.84375 776.1875 110.71875 777.9375 115.90625 L 784.25 114.28125 C 781.625 106.09375 775.5625 100.84375 764.875 100.84375 C 753.375 100.84375 745 107.40625 745 116.90625 C 745 124.59375 749.8125 129.65625 759.5625 131.96875 L 768.8125 134.21875 C 775 135.71875 778.0625 138.78125 778.0625 143.34375 C 778.0625 149.09375 772.4375 153.46875 763.875 153.46875 C 756.3125 153.46875 751.375 150.15625 749.75 143.34375 L 743.125 144.90625 C 745.1875 154.46875 752.75 159.65625 763.9375 159.65625 Z M 820.640625 159.65625 C 835.453125 159.65625 845.765625 147.59375 845.765625 130.34375 C 845.765625 112.90625 835.390625 100.84375 820.640625 100.84375 C 805.890625 100.84375 795.578125 112.90625 795.578125 130.34375 C 795.578125 147.59375 805.890625 159.65625 820.640625 159.65625 Z M 820.640625 153.40625 C 809.078125 153.40625 802.515625 142.90625 802.515625 130.34375 C 802.515625 117.65625 809.078125 107.09375 820.640625 107.09375 C 832.265625 107.09375 838.828125 117.65625 838.828125 130.34375 C 838.828125 142.90625 832.265625 153.40625 820.640625 153.40625 Z M 866 82.71875 L 859.125 82.71875 L 859.125 158.40625 L 866 158.40625 Z M 901.796875 159.15625 C 909.421875 159.15625 916.046875 155.90625 919.546875 147.90625 L 919.546875 158.40625 L 926.234375 158.40625 L 926.234375 101.65625 L 919.296875 101.65625 L 919.296875 137.03125 C 919.296875 146.78125 912.546875 152.84375 903.609375 152.84375 C 894.921875 152.84375 889.234375 147.15625 889.234375 137.84375 L 889.234375 101.65625 L 882.359375 101.65625 L 882.359375 138.34375 C 882.359375 151.78125 890.296875 159.15625 901.796875 159.15625 Z M 961.75 101.65625 L 950.0625 101.65625 L 950.0625 88.09375 L 943.1875 88.09375 L 943.1875 101.65625 L 934.75 101.65625 L 934.75 107.59375 L 943.1875 107.59375 L 943.1875 145.46875 C 943.1875 154.28125 948.625 159.59375 957.625 158.96875 C 959.4375 158.90625 961.375 158.59375 962.8125 158.15625 L 961.375 152.21875 C 960.1875 152.46875 958.6875 152.71875 957.6875 152.78125 C 952.5 153.28125 950.0625 150.65625 950.0625 144.96875 L 950.0625 107.59375 L 961.75 107.59375 Z M 972.5625 158.40625 L 979.4375 158.40625 L 979.4375 101.65625 L 972.5625 101.65625 Z M 976 91.09375 C 978.8125 91.09375 981.0625 88.96875 981.0625 86.28125 C 981.0625 83.59375 978.8125 81.46875 976 81.46875 C 973.25 81.46875 971 83.59375 971 86.28125 C 971 88.96875 973.25 91.09375 976 91.09375 Z M 1017.921875 159.65625 C 1032.734375 159.65625 1043.046875 147.59375 1043.046875 130.34375 C 1043.046875 112.90625 1032.671875 100.84375 1017.921875 100.84375 C 1003.171875 100.84375 992.859375 112.90625 992.859375 130.34375 C 992.859375 147.59375 1003.171875 159.65625 1017.921875 159.65625 Z M 1017.921875 153.40625 C 1006.359375 153.40625 999.796875 142.90625 999.796875 130.34375 C 999.796875 117.65625 1006.359375 107.09375 1017.921875 107.09375 C 1029.546875 107.09375 1036.109375 117.65625 1036.109375 130.34375 C 1036.109375 142.90625 1029.546875 153.40625 1017.921875 153.40625 Z M 1063.28125 123.03125 C 1063.28125 113.28125 1070.03125 107.15625 1079.03125 107.15625 C 1087.71875 107.15625 1093.34375 112.90625 1093.34375 122.21875 L 1093.34375 158.40625 L 1100.21875 158.40625 L 1100.21875 121.71875 C 1100.21875 108.21875 1092.34375 100.84375 1080.84375 100.84375 C 1073.03125 100.84375 1066.53125 104.21875 1063.09375 112.09375 L 1063.03125 101.65625 L 1056.40625 101.65625 L 1056.40625 158.40625 L 1063.28125 158.40625 Z M 1134.625 159.65625 C 1147.1875 159.65625 1155.875 152.65625 1155.875 142.96875 C 1155.875 135.46875 1151.125 130.34375 1141.5 128.03125 L 1132.8125 125.96875 C 1125.8125 124.28125 1122.625 121.28125 1122.625 116.53125 C 1122.625 110.84375 1128.0625 106.84375 1135.625 106.84375 C 1143.0625 106.84375 1146.875 110.71875 1148.625 115.90625 L 1154.9375 114.28125 C 1152.3125 106.09375 1146.25 100.84375 1135.5625 100.84375 C 1124.0625 100.84375 1115.6875 107.40625 1115.6875 116.90625 C 1115.6875 124.59375 1120.5 129.65625 1130.25 131.96875 L 1139.5 134.21875 C 1145.6875 135.71875 1148.75 138.78125 1148.75 143.34375 C 1148.75 149.09375 1143.125 153.46875 1134.5625 153.46875 C 1127 153.46875 1122.0625 150.15625 1120.4375 143.34375 L 1113.8125 144.90625 C 1115.875 154.46875 1123.4375 159.65625 1134.625 159.65625 Z M 708.96875 57.65625 "/>
+</svg>
+        </a>
         <ul class="nav-links">
             <li><a href="index.html#services">Services</a></li>
-            <li><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html" aria-current="page" style="color:#fff">Projects</a></li>
             <li><a href="index.html#about">About</a></li>
+            <li><a class="btn btn-amber" href="tel:+61400000000">Call [YOUR PHONE]</a></li>
         </ul>
     </div>
 </nav>
 
-<div class="container">
-    <header class="portfolio-header">
-        <h1>Engineering Case Studies</h1>
-        <p>Applied reliability & field-tested design</p>
-    </header>
+<header class="page-hero on-dark" id="top">
+    <div class="wrap">
+        <p class="eyebrow">Projects</p>
+        <h1>Work in the field<span class="dot">.</span></h1>
+        <p class="lead">A few recent jobs: the problem, how we tackled it, and what it delivered.</p>
+    </div>
+</header>
 
-    <div class="case-study-row">
-        <div class="project-media">
-            <img src="images/milIslandTower2.jpg" alt="Remote NT Island Emergency Communication Towers Deployment">
+<main>
+    <section>
+        <div class="wrap cases">
+            <article class="case">
+                <div class="case-media"><img src="images/milIslandTower2.jpg" alt="Communications tower on a remote NT island" loading="lazy"></div>
+                <div class="case-body">
+                    <p class="eyebrow">Remote Infrastructure</p>
+                    <h2>Remote NT island emergency communication towers</h2>
+                    <div class="case-steps">
+                        <div><h3>The challenge</h3><p>We were engaged to deliver the complete site construction, modular foundation installation and electrical commissioning of two communications towers on a remote NT island. The project meant executing a complex deployment well away from mainland infrastructure while tightly managing maritime transport and on-site assembly timelines.</p></div>
+                        <div><h3>Our approach</h3><p>We coordinated end-to-end barge logistics to move heavy structural steel safely to the island. With no local batching plant, we used pre-engineered modular concrete foundations fabricated in Darwin for rapid, secure anchoring. After erection we completed full electrical commissioning, integrated DC-DC power regulation, and carried out GPS mapping and field testing to establish an effective emergency communication radius around each tower for the local community.</p></div>
+                        <div><h3>The result</h3><p>Both towers achieved structural and electrical sign-off with a successful client handover. The deployment delivered a reliable, long-range wireless emergency network that holds up in harsh environmental conditions.</p></div>
+                    </div>
+                </div>
+            </article>
+            <article class="case reverse">
+                <div class="case-media empty"><svg viewBox="0 0 24 24" fill="none" stroke="#F2A33A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2"/><circle cx="16" cy="12" r="2"/></svg><span>Photos to come</span></div>
+                <div class="case-body">
+                    <p class="eyebrow">Mechanical Design &amp; Ruggedisation</p>
+                    <h2>Harsh-environment telemetry enclosure</h2>
+                    <div class="case-steps">
+                        <div><h3>The challenge</h3><p>We were tasked with resolving repeated hardware failures across a fleet of agricultural communication equipment. The units were failing from a combination of vibration, moisture ingress and thermal cycling in extreme outdoor conditions.</p></div>
+                        <div><h3>Our approach</h3><p>We re-engineered the housing in high-temperature industrial materials and redesigned the internal structure to mechanically isolate the sensitive microcontrollers from chassis vibration, keeping the electronics stable regardless of external loads.</p></div>
+                        <div><h3>The result</h3><p>The revised design achieved complete environmental sealing and structural stability. The client reported zero mechanical-related failures throughout the following field evaluation period.</p></div>
+                    </div>
+                </div>
+            </article>
+            <article class="case">
+                <div class="case-media empty"><svg viewBox="0 0 24 24" fill="none" stroke="#F2A33A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l2-6 3 12 3-9 2 5 2-2h5"/></svg><span>Data to come</span></div>
+                <div class="case-body">
+                    <p class="eyebrow">Machine Diagnostics</p>
+                    <h2>Intermittent hydraulic shutdown, found and fixed</h2>
+                    <div class="case-steps">
+                        <div><h3>The challenge</h3><p>A client was experiencing intermittent machine shutdowns on a high-pressure hydraulic circuit. Standard service tools failed to capture the fault, leaving the cause of the downtime unknown.</p></div>
+                        <div><h3>Our approach</h3><p>We connected a multi-channel oscilloscope directly into the machine's network and monitored it under full operating heat loads. That isolated a transient solenoid earthing fault that only appeared during specific duty cycles.</p></div>
+                        <div><h3>The result</h3><p>With the root cause identified, we made a permanent hardware correction. The recurring downtime stopped, and the client got a clear plan for long-term reliability of the asset.</p></div>
+                    </div>
+                </div>
+            </article>
         </div>
-        <div class="project-details">
-            <span class="project-meta">Remote Deployment & Infrastructure</span>
-            <h2>Remote NT Island Emergency Communication Towers</h2>
-            <div class="tech-subheading">The Challenge</div>
-            <p>We were engaged to deliver the complete site construction, modular foundation installation, and electrical commissioning of two communications towers on a remote NT island. The project required executing a complex deployment miles away from mainland infrastructure while strictly managing maritime transport and on-site assembly timelines.</p>
-            <div class="tech-subheading">Our Approach</div>
-            <p>We coordinated end-to-end maritime barge logistics to transport heavy structural steel safely to the island site. To bypass the lack of local batching facilities, we utilized pre-engineered modular concrete foundations fabricated in Darwin for rapid, secure anchoring. Following structural erection, we completed full electrical commissioning, integrated robust DC-DC power regulation, and mapped precise GPS coordinates alongside comprehensive field testing to establish an effective emergency communication radius around each tower for the local community.</p>
-            <div class="tech-subheading">The Result</div>
-            <p>Both towers achieved seamless structural and electrical sign-off with successful client handover. The deployment delivered a highly reliable, long-range wireless emergency network capable of maintaining stable performance under harsh environmental conditions.</p>
+    </section>
+</main>
+
+<section class="contact on-dark" id="contact" aria-label="Contact">
+    <div class="wrap">
+        <div class="contact-text">
+            <h2>Got a problem like these?</h2>
+            <p>Call or email with what it's doing. Now accepting new work for 2027.</p>
+        </div>
+        <div class="contact-actions">
+            <a class="btn btn-amber" href="tel:+61400000000">Call [YOUR PHONE]</a>
+            <a class="btn btn-ghost" href="mailto:info@fieldlogicsolutions.com.au">info@fieldlogicsolutions.com.au</a>
         </div>
     </div>
-
-    <div class="case-study-row">
-        <div class="project-media">
-            <div class="placeholder-box"><span>[ DESIGN DATA // REF: 01 ]</span></div>
-        </div>
-        <div class="project-details">
-            <span class="project-meta">Mechanical Design & Ruggedization</span>
-            <h2>Harsh-Environment Telemetry Enclosure</h2>
-            <div class="tech-subheading">The Challenge</div>
-            <p>We were tasked with resolving consistent hardware failures in a fleet of agricultural communication equipment. The units were failing due to a combination of vibration, moisture ingress, and thermal cycling in extreme outdoor conditions.</p>
-            <div class="tech-subheading">Our Approach</div>
-            <p>We re-engineered the housing using high-temperature industrial materials. We redesigned the internal structural architecture to mechanically isolate the sensitive microcontrollers from chassis vibration, ensuring the electronics remained stable regardless of external physical loads.</p>
-            <div class="tech-subheading">The Result</div>
-            <p>The revised design achieved complete environmental sealing and structural stability. The client reported zero mechanical-related system failures throughout the subsequent field evaluation period.</p>
-        </div>
-    </div>
-
-    <div class="case-study-row reverse">
-        <div class="project-media">
-            <div class="placeholder-box"><span>[ DIAGNOSTIC DATA // REF: 02 ]</span></div>
-        </div>
-        <div class="project-details">
-            <span class="project-meta">Forensic Diagnostics Stream</span>
-            <h2>Transient Fault Isolation</h2>
-            <div class="tech-subheading">The Challenge</div>
-            <p>A client was experiencing intermittent, high-frequency machine shutdowns on a high-pressure hydraulic loop. Standard service tools failed to capture the error, leaving the cause of the downtime unknown.</p>
-            <div class="tech-subheading">Our Approach</div>
-            <p>We deployed multi-channel oscilloscope telemetry directly into the machine's network. By monitoring the system under full operational heat loads, we identified a transient micro-solenoid earthing fault that only manifested during specific duty cycles.</p>
-            <div class="tech-subheading">The Result</div>
-            <p>With the root cause identified, we implemented a permanent hardware correction. This eliminated the recurring downtime and provided the client with a clear roadmap for long-term asset reliability.</p>
-        </div>
-    </div>
-</div>
+</section>
 
 <footer>
-    &copy; 2026 Field Logic Solutions | Gerringong, NSW
+    <div class="wrap">
+        <div class="brand">
+            <svg class="mark-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 32 464 L 32 106.742188 L 122.742188 16 L 336 16 L 336 80 L 149.257812 80 L 96 133.257812 L 96 200 L 256 200 L 256 264 L 96 264 L 96 464 Z M 32 464 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 480 208 L 480 496 L 272 496 L 272 432 L 416 432 L 416 208 Z M 480 208 "/>
+<path fill-rule="nonzero" fill="rgb(94.901961%, 63.921569%, 22.745098%)" fill-opacity="1" d="M 232 464 C 232 486.089844 214.089844 504 192 504 C 169.910156 504 152 486.089844 152 464 C 152 441.910156 169.910156 424 192 424 C 214.089844 424 232 441.910156 232 464 Z M 232 464 "/>
+</svg>
+            <span>&copy; 2026 Field Logic Solutions | Gerringong, NSW</span>
+        </div>
+        <span>ABN [YOUR ABN]</span>
+    </div>
 </footer>
 
 </body>
