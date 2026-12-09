@@ -1,99 +1,330 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Logic Solutions | Vibration Analysis, Condition Monitoring & Machine Diagnostics</title>
+    <meta name="description" content="Field Logic Solutions: vibration analysis, condition monitoring, machine diagnostics, reliability upgrades and remote infrastructure across NSW and the NT. From the spectrum to the spanner.">
+    <meta name="google-site-verification" content="jKvaiz_pgk4AsLolyr9EPi0li7RaSp129R9ZFlSyxPU" />
+    <meta name="theme-color" content="#13213A">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <meta property="og:title" content="Field Logic Solutions">
+    <meta property="og:description" content="From the spectrum to the spanner. Vibration analysis, condition monitoring and machine diagnostics from an engineer who can also do the repair.">
+    <meta property="og:url" content="https://fieldlogicsolutions.com.au">
+    <meta property="og:type" content="website">
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
+      "@type": "ProfessionalService",
       "name": "Field Logic Solutions",
-      "url": "https://fieldlogicsolutions.com.au"
+      "url": "https://fieldlogicsolutions.com.au",
+      "email": "info@fieldlogicsolutions.com.au",
+      "areaServed": ["New South Wales", "Northern Territory"],
+      "address": { "@type": "PostalAddress", "addressLocality": "Gerringong", "addressRegion": "NSW", "addressCountry": "AU" },
+      "slogan": "From the spectrum to the spanner"
     }
     </script>
-    <link rel="icon" href="Favicon.png" sizes="any">
-    <meta name="google-site-verification" content="jKvaiz_pgk4AsLolyr9EPi0li7RaSp129R9ZFlSyxPU" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Field Logic Solutions. Mechatronics engineering and mechanical reliability consultancy. We bridge the gap between design and field deployment.">
-    <title>Field Logic Solutions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
     :root {
-        --black: #000000;
-        --dark-grey: #121212;
-        --accent-cyan: #0099cc;
-        --pure-white: #ffffff;
+        --navy: #13213A;
+        --navy-2: #1B2D4D;
+        --navy-line: #2D4268;
+        --navy-deep: #0D172A;
+        --amber: #F2A33A;
+        --amber-deep: #9A5B08;
+        --ink: #16201B;
+        --muted: #4A564F;
+        --soft: #C9D3E4;
+        --paper: #F4F5F1;
+        --line: #E2E5DF;
+        --white: #FFFFFF;
+        --max: 1200px;
     }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #eeeeee; background: var(--black); margin: 0; }
-    
-    .sticky-nav { position: sticky; top: 0; background: var(--black); z-index: 1000; padding: 12px 0; border-bottom: 2px solid var(--accent-cyan); }
-    .nav-container { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
-    .nav-logo { color: var(--pure-white); font-weight: 800; letter-spacing: 2px; }
-    .nav-links { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; }
-    .nav-links a { color: var(--pure-white); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; }
-    
-    header { padding: 5rem 2rem; text-align: center; }
-    header img { max-height: 100px; margin-bottom: 1rem; }
-    header h1 { font-size: 2.5rem; text-transform: uppercase; margin: 0; color: var(--pure-white); }
-    header p { color: var(--accent-cyan); font-weight: 500; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; }
+    body { margin: 0; font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--ink); background: var(--paper); }
+    img { max-width: 100%; display: block; }
+    a { color: var(--amber-deep); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .eyebrow { margin: 0; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-deep); }
+    .on-dark .eyebrow { color: var(--amber); }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+    h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 700; }
+    h3 { font-size: 1.25rem; font-weight: 600; }
+    .dot { color: var(--amber); }
 
-    .container { max-width: 1100px; margin: auto; padding: 2rem; }
-    .profile { background: var(--dark-grey); padding: 2.5rem; border-radius: 4px; border: 1px solid #333; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-top: 3rem; }
-    .card { background: var(--dark-grey); padding: 2.2rem; border-radius: 4px; border-top: 4px solid var(--accent-cyan); }
-    .card h3 { color: var(--pure-white); }
-    .btn { background: var(--accent-cyan); color: var(--black); padding: 10px 20px; text-decoration: none; font-weight: 800; display: inline-block; margin-top: 15px; text-transform: uppercase; font-size: 0.8rem; }
-    footer { text-align: center; padding: 3rem; color: #666; font-size: 0.8rem; }
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none; }
+    .btn-amber { background: var(--amber); color: var(--ink); }
+    .btn-amber:hover { background: #F5B55C; }
+    .btn-ghost { color: var(--white); border: 1px solid #4A5D82; }
+    .btn-ghost:hover { border-color: var(--soft); }
+    .btn-outline { color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+    /* Nav */
+    .sticky-nav { position: sticky; top: 0; z-index: 1000; background: var(--navy); border-bottom: 1px solid var(--navy-line); }
+    .nav-container { max-width: var(--max); margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .nav-logo img { height: 40px; width: auto; }
+    .nav-links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 0; padding: 0; }
+    .nav-links a { color: #DCE3EF; text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links .btn { color: var(--ink); min-height: 44px; padding: 10px 18px; }
+
+    /* Hero */
+    .hero { background: var(--navy); color: var(--white); padding: 72px 0 96px; }
+    .hero .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+    .hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+    .hero .lead { margin: 0; max-width: 600px; font-size: 1.2rem; color: var(--soft); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px; }
+    .hero-card { flex: 1 1 320px; min-width: 0; background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 14px; padding: 30px; }
+    .hero-card .label { margin: 0 0 18px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9FB0CC; }
+    .hero-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .hero-card li { display: flex; gap: 14px; align-items: baseline; font-size: 1.05rem; }
+    .hero-card li::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); transform: translateY(-2px); }
+    .hero-card .sub { color: #9FB0CC; }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin-bottom: 40px; }
+    .section-head p { margin: 0; font-size: 1.1rem; color: var(--muted); }
+
+    /* Intro */
+    .intro { background: var(--white); border-bottom: 1px solid var(--line); }
+    .intro .wrap { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+    .intro h2 { flex: 1 1 300px; }
+    .intro p { flex: 999 1 480px; margin: 0; font-size: 1.15rem; color: var(--muted); }
+
+    /* Service groups */
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .group { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .group .icon { width: 40px; height: 40px; }
+    .group p { margin: 0; color: var(--muted); }
+    .group ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .group li { margin: 4px 0; }
+    .group .btn { align-self: flex-start; margin-top: auto; }
+    .group .for { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+    .also { margin-top: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+    .also div { flex: 999 1 480px; display: flex; flex-direction: column; gap: 8px; }
+    .also p { margin: 0; color: var(--muted); }
+
+    /* Where */
+    .where { padding-top: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chips span { padding: 10px 16px; border-radius: 999px; background: #E7EAE3; font-weight: 500; }
+    .where .note { margin: 16px 0 0; color: var(--muted); }
+
+    /* About */
+    .about { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .about .wrap { display: flex; flex-wrap: wrap; gap: 48px; }
+    .about-side { flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; }
+    .photo { width: 100%; max-width: 320px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 12px; background: #E7EAE3; }
+    .about-main { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+    .about-main p { margin: 0; font-size: 1.08rem; }
+    .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 28px; margin-top: 8px; }
+    .creds span { border-top: 2px solid var(--amber); padding-top: 10px; color: var(--muted); }
+
+    /* Contact */
+    .contact { background: var(--navy); color: var(--white); }
+    .contact .wrap { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; justify-content: space-between; }
+    .contact-text { flex: 999 1 480px; display: flex; flex-direction: column; gap: 14px; }
+    .contact-text p { margin: 0; font-size: 1.1rem; color: var(--soft); }
+    .contact-actions { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; }
+    .contact-actions .btn { width: 100%; }
+
+    footer { background: var(--navy-deep); color: #9FB0CC; padding: 28px 0; font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+    footer .brand { display: flex; align-items: center; gap: 10px; }
+    footer .brand img { width: 26px; height: 26px; }
+    footer a { color: #DCE3EF; }
+
+    @media (max-width: 600px) {
+        section { padding: 64px 0; }
+        .hero { padding: 48px 0 64px; }
+        .nav-logo img { height: 34px; }
+    }
     </style>
 </head>
 <body>
 
-<nav class="sticky-nav">
+<nav class="sticky-nav" aria-label="Main">
     <div class="nav-container">
-        <div class="nav-logo">FIELD LOGIC SOLUTIONS</div>
+        <a class="nav-logo" href="#top" aria-label="Field Logic Solutions home">
+            <img src="images/fls-logo.svg" alt="Field Logic Solutions" width="207" height="40">
+        </a>
         <ul class="nav-links">
             <li><a href="#services">Services</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="#about">About</a></li>
+            <li><a class="btn btn-amber" href="tel:+61400000000">Call [YOUR PHONE]</a></li>
         </ul>
     </div>
 </nav>
 
-<header>
-    <img src="images/Logo(1).svg" alt="Field Logic Solutions Logo">
-    <h1>Field Logic Solutions</h1>
-    <p>Mechatronics Engineering & Mechanical Reliability</p>
+<header class="hero on-dark" id="top">
+    <div class="wrap">
+        <div class="hero-text">
+            <p class="eyebrow">Field Engineering &amp; Reliability</p>
+            <h1>From the spectrum<br>to the spanner<span class="dot">.</span></h1>
+            <p class="lead">Vibration analysis, condition monitoring and machine diagnostics from a mechatronics engineer and fitter who can do the repair on the same visit. Crushers, gensets, pumps, mobile plant and remote infrastructure.</p>
+            <div class="hero-actions">
+                <a class="btn btn-amber" href="mailto:info@fieldlogicsolutions.com.au?subject=Diagnostics%20request">Request diagnostics</a>
+                <a class="btn btn-ghost" href="#services">See services</a>
+            </div>
+        </div>
+        <aside class="hero-card" aria-label="Who turns up">
+            <p class="label">Who turns up</p>
+            <ul>
+                <li><span>NER-registered mechatronics engineer</span></li>
+                <li><span>ISO Cat II vibration analyst <span class="sub">· Cat III underway</span></span></li>
+                <li><span>Dual-trade fitter / machinist</span></li>
+                <li><span>Two decades in mining, wind and mobile plant</span></li>
+            </ul>
+        </aside>
+    </div>
 </header>
 
-<div class="container">
-    <section class="profile">
-        <h2>Engineering for the real world</h2>
-        <p>At Field Logic Solutions, we believe that engineering should fit the environment, not the other way around. We specialize in bridging the gap between high-end design and the realities of field deployment. We build hardware that is fit-for-purpose—tough when it needs to be, but engineered for simplicity and serviceability.</p>
+<main>
+    <section class="intro">
+        <div class="wrap">
+            <h2>Engineering for the real world</h2>
+            <p>Most analysts hand you a report. Most fitters swap parts until the noise stops. Field Logic finds the root cause, explains it with the data, and fixes it, so the same failure doesn't come back. Engineering should fit the environment, not the other way around.</p>
+        </div>
     </section>
 
-    <div class="grid" id="services">
-        <div class="card">
-            <h3>Mechanical Design & Ruggedization</h3>
-            <p>We take concepts from prototype to production. Our design process focuses on field durability; we have the technical capability to engineer to IP69K sealing standards and MIL-STD-810H vibration specifications when the application demands it. We ensure every assembly is optimized for manufacture and easy to maintain once deployed.</p>
-            <a href="mailto:info@fieldlogicsolutions.com.au" class="btn">Enquire about design</a>
-        </div>
+    <section id="services">
+        <div class="wrap">
+            <div class="section-head">
+                <p class="eyebrow">Services</p>
+                <h2>Three ways we keep plant running</h2>
+            </div>
 
-        <div class="card">
-            <h3>Failure Analysis & Diagnostics</h3>
-            <p>When industrial assets fail to meet performance targets, we identify the root cause. By combining trade-based diagnostic expertise with advanced engineering telemetry, we resolve complex electrical, hydraulic, and structural faults, ensuring reliable, long-term operations.</p>
-            <a href="mailto:info@fieldlogicsolutions.com.au" class="btn">Request diagnostics</a>
+            <div class="groups">
+                <article class="group">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#16201B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l2-6 3 12 3-9 2 5 2-2h5"/></svg>
+                    <h3>Diagnostics &amp; Reliability</h3>
+                    <p>Find faults before they become breakdowns, and solve the ones nobody else could.</p>
+                    <ul>
+                        <li>Vibration analysis and condition monitoring</li>
+                        <li>Field balancing: fans, rotors, mulchers</li>
+                        <li>Machine diagnostics: mechanical, electrical and CAN bus faults on heavy equipment</li>
+                        <li>Rebuild acceptance testing and sign-off</li>
+                    </ul>
+                    <p class="for">For quarries, mines, processing plants, councils and contractors.</p>
+                    <a class="btn btn-outline" href="mailto:info@fieldlogicsolutions.com.au?subject=Diagnostics%20enquiry">Request diagnostics</a>
+                </article>
+
+                <article class="group">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#16201B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+                    <h3>Reliability Upgrades</h3>
+                    <p>Engineered fixes for repeat failures, so the problem doesn't come back after the next rebuild.</p>
+                    <ul>
+                        <li>Root-cause redesign of mounts, guards, drives and components</li>
+                        <li>Upgrades on crushers, conveyors and rotating plant</li>
+                        <li>Designed, built and verified with before-and-after vibration data</li>
+                    </ul>
+                    <p class="for">For sites with machines that keep failing the same way.</p>
+                    <a class="btn btn-outline" href="mailto:info@fieldlogicsolutions.com.au?subject=Reliability%20upgrade%20enquiry">Discuss an upgrade</a>
+                </article>
+
+                <article class="group">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#16201B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10"/><path d="M8.5 21h7"/><path d="M8 7.5a5.5 5.5 0 0 1 8 0"/><path d="M5 4.5a10 10 0 0 1 14 0"/><circle cx="12" cy="10" r="1.2"/></svg>
+                    <h3>Remote Infrastructure</h3>
+                    <p>End-to-end delivery for remote and unmanned sites, from a farm's back paddock to a council pump station: survey, install, commissioning and ongoing support.</p>
+                    <ul>
+                        <li>Remote communications, including VHF radio networks</li>
+                        <li>Remote power and telemetry: solar, tank levels, pumps and bores</li>
+                        <li>Permanent condition monitoring on assets you can't visit every week</li>
+                    </ul>
+                    <p class="for">For farms, councils, government and remote operations.</p>
+                    <a class="btn btn-outline" href="mailto:info@fieldlogicsolutions.com.au?subject=Remote%20infrastructure%20enquiry">Discuss a project</a>
+                </article>
+            </div>
+
+            <div class="also">
+                <div>
+                    <p class="eyebrow">Also</p>
+                    <h3>Mechanical Design &amp; Ruggedisation</h3>
+                    <p>From prototype to production, engineered to IP69K sealing and MIL-STD-810H vibration specifications when the application demands it. Often the permanent fix for a fault found in the field.</p>
+                </div>
+                <a class="btn btn-outline" href="mailto:info@fieldlogicsolutions.com.au?subject=Design%20enquiry">Enquire about design</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="where">
+        <div class="wrap">
+            <h2>Where we work</h2>
+            <div class="chips">
+                <span>Quarries &amp; crushing</span>
+                <span>Mining</span>
+                <span>Power generation &amp; gensets</span>
+                <span>Wind</span>
+                <span>Processing plants</span>
+                <span>Farms &amp; agriculture</span>
+                <span>Councils &amp; water</span>
+                <span>Remote sites</span>
+            </div>
+            <p class="note">Based in Gerringong, NSW. Working across NSW and the Northern Territory, including regional and remote sites.</p>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="wrap">
+            <div class="about-side">
+                <p class="eyebrow">About the founder</p>
+                <h2>Ben</h2>
+                <img class="photo" src="images/ben.jpg" alt="Ben, founder of Field Logic Solutions" width="320" height="400" loading="lazy">
+            </div>
+            <div class="about-main">
+                <p>Field Logic Solutions is led by Ben, an NER-registered Mechatronics Engineer and dual-trade Fitter/Machinist with over two decades of heavy industrial experience.</p>
+                <p>That mix of formal engineering and workshop-floor experience is the foundation of the business. Ben understands the data, the controls and the machine itself, so faults get found and fixed, not just reported.</p>
+                <div class="creds">
+                    <span>Wind turbine construction</span>
+                    <span>Underground mining</span>
+                    <span>Mobile plant operations</span>
+                    <span>Precision CNC machining</span>
+                    <span>Electronics housing design</span>
+                    <span>Vibration testing and analysis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<section class="contact on-dark" id="contact" aria-label="Contact">
+    <div class="wrap">
+        <div class="contact-text">
+            <h2>Got a machine that isn't right?</h2>
+            <p>Call or email with what it's doing. Now accepting new work for 2027.</p>
+        </div>
+        <div class="contact-actions">
+            <a class="btn btn-amber" href="tel:+61400000000">Call [YOUR PHONE]</a>
+            <a class="btn btn-ghost" href="mailto:info@fieldlogicsolutions.com.au">info@fieldlogicsolutions.com.au</a>
         </div>
     </div>
-
-    <section id="about" style="margin-top:40px;">
-        <h2>About the Founder</h2>
-        <p>Field Logic Solutions is led by Ben, a Mechatronics Engineer and Dual-Trade Fitter/Machinist. His experience spans over two decades of heavy industrial work, ranging from wind turbine construction, underground mining, and mobile plant operations to precision CNC machining, electronics housing design, and vibration testing.</p>
-        <p>This "Dual-Trade" background—the intersection of formal engineering theory and intensive workshop floor experience—is the foundation of our firm. It ensures that every project we undertake is governed by a practical understanding of how assets fail in the real world.</p>
-        <p>We are currently accepting new technical consultancies for 2026. If your team requires a partner who understands both the math and the workshop floor, we welcome your enquiry.</p>
-    </section>
-</div>
+</section>
 
 <footer>
-    &copy; 2026 Field Logic Solutions | Gerringong, NSW
+    <div class="wrap">
+        <div class="brand">
+            <img src="images/fls-mark.svg" alt="" width="26" height="26">
+            <span>&copy; 2026 Field Logic Solutions | Gerringong, NSW</span>
+        </div>
+        <span>ABN [YOUR ABN]</span>
+    </div>
 </footer>
 
 </body>
